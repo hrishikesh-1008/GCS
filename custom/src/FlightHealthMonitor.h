@@ -37,4 +37,6 @@ private:
     Level _batteryLevel = Unknown;
     Level _gpsLevel = Unknown;
     Level _linkLevel = Unknown;
+    bool _rtlSent = false;   // RTL already requested for this vehicle
+    static constexpr int kRtlBatteryPercent = 13;
 };

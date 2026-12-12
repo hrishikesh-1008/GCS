@@ -23,6 +23,7 @@ void FlightHealthMonitor::_resetState(int vehicleId)
     _batteryLevel = Unknown;
     _gpsLevel = Unknown;
     _linkLevel = Unknown;
+    _rtlSent = false;
 }
 
 void FlightHealthMonitor::_update()
@@ -69,7 +70,27 @@ void FlightHealthMonitor::_update()
         fix = gps->lock()->rawValue().toInt();  // 3 or more = 3D fix
     }
 
-    _setLevel(_batteryLevel, _rateBattery(_batteryPercent), QStringLiteral("Battery"));
+    bool rtlTriggered = false;
+    // Auto-RTL: send once when battery reaches the limit while flying.
+    if (_batteryPercent >= 0) {
+        if (_batteryPercent <= kRtlBatteryPercent) {
+            if (!_rtlSent && vehicle->flying()) {
+                _rtlSent = true;
+                rtlTriggered = true;
+                vehicle->guidedModeRTL(false);  // false = normal RTL, not SmartRTL
+                emit healthWorsened(tr("Battery %1%: returning to launch").arg(_batteryPercent));
+            }
+        } else if (_batteryPercent > kRtlBatteryPercent + 5) {
+            _rtlSent = false;  // re-arm only after a clear recovery
+        }
+    }
+
+    const Level nextBatteryLevel = _rateBattery(_batteryPercent);
+    if (rtlTriggered) {
+        _batteryLevel = nextBatteryLevel;
+    } else {
+        _setLevel(_batteryLevel, nextBatteryLevel, QStringLiteral("Battery"));
+    }
     _setLevel(_gpsLevel, _rateGps(fix, _satCount), QStringLiteral("GPS"));
     emit changed();
 }
