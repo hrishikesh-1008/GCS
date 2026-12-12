@@ -30,9 +30,15 @@ Vehicle / FactGroups -> FlightHealthMonitor (C++) -> FlyViewCustomLayer.qml
 - Auto-RTL is sent once per vehicle, only while flying, and re-arms only after the battery recovers above 18%.
 - Built as a QGC custom build (`custom/` copied from `custom-example`), so upstream code is untouched. The ArduPilot plugin is re-enabled in `custom/cmake/CustomOverrides.cmake`.
 
-## Build
+## Prerequisites
 
-Ubuntu, Qt 6.11.1.
+- **OS:** Ubuntu 22.04 LTS (`x86_64`)
+- **Compiler & Build Tools:** GCC 11.4+ (C++20), CMake >= 3.25, Ninja (`ccache` and `mold` optional)
+- **Qt SDK:** Qt **6.11.1** (`gcc_64`) with modules: `qtgraphs`, `qtlocation`, `qtpositioning`, `qtspeech`, `qtmultimedia`, `qtserialport`, `qtimageformats`, `qtshadertools`, `qtconnectivity`, `qtquick3d`, `qtsensors`, `qtscxml`, `qtwebsockets`, `qthttpserver` (via Qt Online Installer or `tools/setup/install_qt.py`)
+- **Python & System Packages:** Python 3.10+ (`tools/setup/install_python.py`) and Debian dependencies via `python3 tools/setup/install_dependencies --platform debian` (GStreamer, SDL, Wayland/XCB, `speech-dispatcher`)
+- **Simulator (for testing):** ArduPilot SITL (`ArduCopter`, `~/ardupilot`)
+
+## Build
 
 ```bash
 git clone --recursive -b Stable_V5.1 https://github.com/<user>/qgroundcontrol.git
