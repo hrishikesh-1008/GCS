@@ -92,4 +92,4 @@ Run `output list` first and use the address it shows if it differs. Make sure Ar
 
 ## Demo
 
-<video link>
+[Flight Health Strip Demo Video (GPS Loss, Link Loss, Low Battery & Auto-RTL)](https://drive.google.com/file/d/1KIgpXhjffYFT8iMdvRgSxHB8dp9YB3rm/view?usp=drivesdk)
